@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>シフト自動作成ツール</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="title">
+      <h1>シフト自動作成ツール</h1>
+      <p>ダイヤモンド / サンゴ の２ユニット向け自動シフト作成</p>
+    </div>
+    <div class="meta">
+      <label for="month">対象月</label>
+      <input type="month" id="month" />
+      <button id="generate">シフトを作成</button>
+      <button id="download" disabled>Excel ダウンロード</button>
+    </div>
+  </header>
+
+  <main>
+    <aside class="totals">
+      <h2>スタッフ別シフト集計</h2>
+      <div id="total-list" class="scrollable"></div>
+    </aside>
+
+    <section class="content">
+      <section class="panel">
+        <h2>スタッフ登録</h2>
+        <div class="staff-form">
+          <input type="text" id="staff-name" placeholder="氏名" />
+          <select id="staff-unit">
+            <option value="ダイヤモンド">ダイヤモンド</option>
+            <option value="サンゴ">サンゴ</option>
+          </select>
+          <input type="text" id="staff-requests" placeholder="リクエスト休 (例: 3,4,17)" />
+          <button id="add-staff">追加</button>
+        </div>
+        <div class="hint">リクエスト休は数字（1-31）をカンマ区切りで入力。リクエスト休は赤色の「公」で表示されます。</div>
+        <div id="staff-list" class="scrollable"></div>
+      </section>
+
+      <section class="panel">
+        <h2>シフト結果</h2>
+        <div id="result" class="scrollable"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <p>早A：各ユニット1名 / 日B：1名 / 遅B：1名 / 遅D：1名 / 夜勤：1名。夜勤は2日連続後に公休を自動付与します。</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
